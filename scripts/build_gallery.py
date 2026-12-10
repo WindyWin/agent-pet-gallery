@@ -66,7 +66,7 @@ def main():
                      bytes=archive.stat().st_size, sha256=hashlib.sha256(archive.read_bytes()).hexdigest())
         if metadata['kind'] == 'plugin':
             entry['pet'] = metadata['pet']
-            entry['setup'] = 'Install Doro first and restart, then import and enable Doro Events in Settings → Plugins. Custom events must be emitted by your own scripts.'
+            entry['setup'] = f'Install {target["name"]} first and restart, then import and enable {metadata["name"]} in Settings → Plugins.'
         entries.append(entry)
     (args.output / 'index.json').write_text(json.dumps({'schema_version': 1, 'packs': entries},
                                                     ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
